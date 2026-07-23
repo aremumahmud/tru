@@ -1,0 +1,182 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  width: 100%;
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  color: var(--steel-d);
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.mar {
+  color: var(--maroon);
+}
+.stl {
+  color: var(--steel-d);
+}
+
+.eyebrow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  max-width: 100%;
+}
+
+.gm {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+}
+
+.divide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 16px 0;
+}
+.divide::before,
+.divide::after {
+  content: '';
+  height: 1.5px;
+  width: 54px;
+  border-radius: 2px;
+  background: var(--silver-l);
+}
+
+.sec-head {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.sec-head h2 {
+  font-size: clamp(30px, 3.4vw, 42px);
+  margin: 14px 0 10px;
+}
+.sec-head p {
+  color: var(--muted);
+  font-size: 16.5px;
+}
+
+section {
+  padding: 96px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 560px) {
+  section {
+    padding: 68px 0;
+  }
+}
+
+/* Prevent grid/flex items (especially ones containing images) from
+   forcing their track wider than the viewport via min-content sizing. */
+.hero-grid > *,
+.about-grid > *,
+.contact-grid > *,
+.svc-content-grid > *,
+.foot-grid > *,
+.nav,
+.nav > *,
+.q-track > * {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--maroon);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 0 0 8px 0;
+  z-index: 2000;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
