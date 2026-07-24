@@ -216,14 +216,12 @@ export default function Home() {
               <GuardMark /> Kind Words
             </span>
             <h2>What families tell us</h2>
-            <p>Sample reviews shown for layout — replace with real, permissioned client testimonials.</p>
           </div>
           <div className="q-carousel">
             <div className="q-track">
-              {testimonials.map((t, i) => (
-                <div className="q" key={`${t.who}-${i}`}>
+              {[...testimonials, ...testimonials].map((t, i) => (
+                <div className="q" key={`${t.who}-${i}`} aria-hidden={i >= testimonials.length}>
                   <div className="stars">★★★★★</div>
-                  <span className="tag">Sample</span>
                   <p>"{t.quote}"</p>
                   <div className="who">— {t.who}</div>
                 </div>

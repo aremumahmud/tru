@@ -229,11 +229,29 @@
   box-shadow: var(--shadow-md);
 }
 .post-card .photo {
+  position: relative;
   aspect-ratio: 16/10;
   border-radius: 0;
 }
-.pc-body {
-  padding: 22px 24px 26px;
+.post-card .photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 18, 20, 0) 35%, rgba(20, 15, 17, 0.82) 100%);
+}
+.pc-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 20px;
+}
+.pc-overlay h3 {
+  color: #fff;
+  font-size: 19px;
+  line-height: 1.28;
+  margin: 0;
 }
 .post-cat {
   display: inline-block;
@@ -244,13 +262,25 @@
   color: var(--maroon);
   margin-bottom: 8px;
 }
-.pc-body h3 {
-  font-size: 20px;
-  margin-bottom: 8px;
+.post-cat-on-image {
+  color: #fff;
+  background: rgba(122, 27, 40, 0.85);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.pc-body {
+  padding: 18px 24px 22px;
 }
 .pc-body p {
   color: var(--muted);
   font-size: 14.5px;
+  margin-bottom: 10px;
+}
+.pc-read {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--maroon);
 }
 @media (max-width: 720px) {
   .blog-grid {
@@ -266,21 +296,36 @@
   overflow: hidden;
   width: 100%;
   min-width: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
 .q-track {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(280px, 1fr);
+  display: flex;
   gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 8px;
-  width: 100%;
+  width: max-content;
   min-width: 0;
-  max-width: 100%;
+  animation: q-scroll 42s linear infinite;
+}
+.q-carousel:hover .q-track {
+  animation-play-state: paused;
+}
+@keyframes q-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 10px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .q-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
 }
 .q {
-  scroll-snap-align: start;
+  flex: 0 0 320px;
   background: #fff;
   border-radius: var(--radius-md);
   padding: 26px;
@@ -289,17 +334,6 @@
 .stars {
   color: #e0a729;
   letter-spacing: 2px;
-  margin-bottom: 10px;
-}
-.q .tag {
-  display: inline-block;
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  background: var(--bone);
-  padding: 2px 8px;
-  border-radius: 4px;
   margin-bottom: 10px;
 }
 .q p {

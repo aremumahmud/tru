@@ -3,6 +3,7 @@ import GuardMark from '../components/common/GuardMark'
 import Icon from '../components/common/Icon'
 import Breadcrumb from '../components/common/Breadcrumb'
 import ContactForm from '../components/forms/ContactForm'
+import MapEmbed from '../components/common/MapEmbed'
 import { business } from '../data/business'
 import useReveal from '../hooks/useReveal'
 import { breadcrumbSchema } from '../utils/schema'
@@ -83,11 +84,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="map-placeholder" role="img" aria-label={`Map showing ${business.address.full}`}>
-              Map of {business.address.full}
-              <br />
-              [Embed a Google Map for this address before launch]
-            </div>
+            <MapEmbed address={business.address.full} />
           </div>
 
           <div className="card" style={{ padding: 34 }}>
