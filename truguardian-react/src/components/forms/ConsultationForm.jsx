@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import useForm from '../../hooks/useForm'
+import { submitForm } from '../../utils/submit'
 import { isRequired, isValidEmail, isValidPhone, isTodayOrFuture, todayISO } from '../../utils/validation'
 import { services } from '../../data/services'
 
@@ -38,13 +40,15 @@ function validate(values, { full }) {
 
 export default function ConsultationForm({ compact = false }) {
   const full = !compact
-  const { values, errors, submitted, submitting, handleChange, handleSubmit, reset } = useForm(
+  const { values, errors, submitted, submitting, submitError, handleChange, handleSubmit, reset } = useForm(
     initialValues,
     (v) => validate(v, { full })
   )
 
-  async function onValid() {
-    await new Promise((resolve) => setTimeout(resolve, 600))
+  const [hp, setHp] = useState('')
+
+  async function onValid(v) {
+    await submitForm('/api/consultation', { ...v, website: hp })
   }
 
   if (submitted) {
@@ -61,7 +65,13 @@ export default function ConsultationForm({ compact = false }) {
   }
 
   return (
-    <form onSubmit={(e) => handleSubmit(e, onValid)} noValidate>
+    <form onSubmit={(e) => handleSubmit(e, onValid)} noValidate style={{ position: 'relative' }}>
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+        <label>
+          Website
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} />
+        </label>
+      </div>
       <div className="field">
         <label htmlFor="cf-name">Your name</label>
         <input
@@ -184,6 +194,11 @@ export default function ConsultationForm({ compact = false }) {
         </>
       )}
 
+      {submitError && (
+        <p className="err" role="alert" style={{ display: 'block', marginBottom: 12 }}>
+          {submitError}
+        </p>
+      )}
       <button
         className="btn btn-mar"
         style={{ width: '100%', justifyContent: 'center' }}

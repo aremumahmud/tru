@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import useForm from '../../hooks/useForm'
+import { submitForm } from '../../utils/submit'
 import { isRequired, isValidEmail, isValidPhone } from '../../utils/validation'
 
 const initialValues = { name: '', email: '', phone: '', message: '' }
@@ -21,13 +23,15 @@ function validate(values) {
 }
 
 export default function ContactForm() {
-  const { values, errors, submitted, submitting, handleChange, handleSubmit, reset } = useForm(
+  const { values, errors, submitted, submitting, submitError, handleChange, handleSubmit, reset } = useForm(
     initialValues,
     validate
   )
 
-  async function onValid() {
-    await new Promise((resolve) => setTimeout(resolve, 600))
+  const [hp, setHp] = useState('')
+
+  async function onValid(v) {
+    await submitForm('/api/contact', { ...v, website: hp })
   }
 
   if (submitted) {
@@ -44,7 +48,13 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={(e) => handleSubmit(e, onValid)} noValidate>
+    <form onSubmit={(e) => handleSubmit(e, onValid)} noValidate style={{ position: 'relative' }}>
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+        <label>
+          Website
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} />
+        </label>
+      </div>
       <div className="field-row">
         <div className="field">
           <label htmlFor="ct-name">Your name</label>
@@ -101,6 +111,11 @@ export default function ContactForm() {
         {errors.message && <span className="err">{errors.message}</span>}
       </div>
 
+      {submitError && (
+        <p className="err" role="alert" style={{ display: 'block', marginBottom: 12 }}>
+          {submitError}
+        </p>
+      )}
       <button className="btn btn-mar" style={{ width: '100%', justifyContent: 'center' }} type="submit" disabled={submitting}>
         {submitting ? 'Sending…' : 'Send Message'}
       </button>

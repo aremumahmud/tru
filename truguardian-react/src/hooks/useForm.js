@@ -5,6 +5,7 @@ export default function useForm(initialValues, validate) {
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   function handleChange(e) {
     const { name, value } = e.target
@@ -25,9 +26,12 @@ export default function useForm(initialValues, validate) {
     if (Object.keys(validationErrors).length > 0) return
 
     setSubmitting(true)
+    setSubmitError('')
     try {
       await onValid(values)
       setSubmitted(true)
+    } catch (err) {
+      setSubmitError(err?.message || 'Sorry, something went wrong. Please try again.')
     } finally {
       setSubmitting(false)
     }
@@ -37,7 +41,8 @@ export default function useForm(initialValues, validate) {
     setValues(initialValues)
     setErrors({})
     setSubmitted(false)
+    setSubmitError('')
   }
 
-  return { values, errors, submitted, submitting, handleChange, handleSubmit, reset }
+  return { values, errors, submitted, submitting, submitError, handleChange, handleSubmit, reset }
 }
