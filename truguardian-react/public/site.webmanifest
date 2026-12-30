@@ -1,7 +1,7 @@
 {
   "name": "TruGuardian Home Care Services Inc.",
   "short_name": "TruGuardian",
-  "description": "Compassionate, non-medical in-home care across Pearland and the Greater Houston area.",
+  "description": "Skilled Home Health and Personal Assistance Services across Pearland and the Greater Houston area.",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }

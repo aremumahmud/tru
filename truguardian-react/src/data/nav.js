@@ -1,3 +1,5 @@
+import { services } from './services'
+
 export const primaryNav = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
@@ -7,14 +9,7 @@ export const primaryNav = [
   { label: 'Contact', to: '/contact' },
 ]
 
-export const footerServiceLinks = [
-  { label: 'Personal Care', to: '/services/personal-care' },
-  { label: 'Companion Care', to: '/services/companion-care' },
-  { label: 'Homemaking & Meal Prep', to: '/services/homemaking-meal-prep' },
-  { label: 'Respite Care', to: '/services/respite-care' },
-  { label: 'Transportation & Errands', to: '/services/transportation-errands' },
-  { label: 'Dementia Care', to: '/services/dementia-care' },
-]
+export const footerServiceLinks = services.map((s) => ({ label: s.title, to: `/services/${s.slug}` }))
 
 export const footerCompanyLinks = [
   { label: 'About', to: '/about' },

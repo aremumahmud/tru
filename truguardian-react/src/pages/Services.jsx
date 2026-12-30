@@ -2,9 +2,8 @@ import { Link } from 'react-router-dom'
 import SEO from '../components/common/SEO'
 import GuardMark from '../components/common/GuardMark'
 import Breadcrumb from '../components/common/Breadcrumb'
-import ServiceCard from '../components/common/ServiceCard'
+import ServiceGroups from '../components/common/ServiceGroups'
 import { business } from '../data/business'
-import { services } from '../data/services'
 import useReveal from '../hooks/useReveal'
 import { breadcrumbSchema } from '../utils/schema'
 
@@ -20,7 +19,7 @@ export default function Services() {
     <div ref={revealRef}>
       <SEO
         title="Home Care Services in Pearland & Greater Houston"
-        description={`Explore ${business.shortName}'s non-medical home care services — personal care, companion care, homemaking, respite care, transportation, and dementia support across ${business.serviceArea}.`}
+        description={`Explore ${business.shortName}'s Home Health and Personal Assistance Services — skilled nursing, wound care, medication management, therapy, personal care, companion care, respite, and dementia support across ${business.serviceArea}.`}
         path="/services"
         jsonLd={breadcrumbSchema(crumbs)}
       />
@@ -34,7 +33,7 @@ export default function Services() {
             </div>
             <div>
               <h1>Our Services</h1>
-              <p className="lead">Non-medical home care shaped around your loved one's needs.</p>
+              <p className="lead">Skilled Home Health and non-skilled Personal Assistance Services, shaped around your loved one's needs.</p>
             </div>
           </div>
           <Link to="/request-consultation" className="btn btn-mar">
@@ -45,11 +44,7 @@ export default function Services() {
 
       <section>
         <div className="wrap">
-          <div className="svc-grid">
-            {services.map((s) => (
-              <ServiceCard key={s.slug} service={s} />
-            ))}
-          </div>
+          <ServiceGroups />
         </div>
       </section>
 

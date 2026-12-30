@@ -464,3 +464,43 @@ a.val2:hover {
   font-style: normal;
   color: var(--steel-d);
 }
+
+/* Service groups (Home Health / PAS) */
+.svc-group + .svc-group {
+  margin-top: 56px;
+}
+.svc-group-head {
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+.svc-group-head h3 {
+  font-size: 26px;
+  margin: 10px 0 8px;
+}
+.svc-group-head p {
+  color: var(--muted);
+  font-size: 16px;
+}
+.svc-group-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--mist);
+  color: var(--maroon);
+}
+.svc-group-tag--home-health {
+  background: var(--maroon);
+  color: #fff;
+}
+@media (min-width: 1100px) {
+  .svc-grid--home-health {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .svc-grid--home-health .svc {
+    padding: 28px 22px;
+  }
+}

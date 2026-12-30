@@ -2,11 +2,10 @@ import { Link } from 'react-router-dom'
 import SEO from '../components/common/SEO'
 import GuardMark from '../components/common/GuardMark'
 import Icon from '../components/common/Icon'
-import ServiceCard from '../components/common/ServiceCard'
+import ServiceGroups from '../components/common/ServiceGroups'
 import BlogCard from '../components/common/BlogCard'
 import ConsultationForm from '../components/forms/ConsultationForm'
 import { business } from '../data/business'
-import { services } from '../data/services'
 import { blogPosts } from '../data/blog'
 import { values } from '../data/values'
 import { testimonials } from '../data/testimonials'
@@ -21,7 +20,7 @@ export default function Home() {
   return (
     <div ref={revealRef}>
       <SEO
-        title="Non-Medical Home Care in Pearland, TX"
+        title="Home Health & Personal Assistance Services in Pearland, TX"
         description={business.description}
         path="/"
         jsonLd={[organizationSchema(), websiteSchema()]}
@@ -31,14 +30,14 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div className="reveal">
             <span className="eyebrow">
-              <GuardMark /> Non-Medical Home Care · Pearland, TX
+              <GuardMark /> Home Health &amp; PAS · Pearland, TX
             </span>
             <h1>
               A watchful, caring guardian for your family in <span className="mar">Pearland</span>.
             </h1>
             <p className="lead">
-              {business.shortName} Home Care Services brings dependable, non-medical support into your loved
-              one's home — so they stay safe, comfortable, and well cared for in the place they know best.
+              {business.shortName} Home Care Services brings skilled nursing and dependable personal care into your
+              loved one's home — so they stay safe, comfortable, and well cared for in the place they know best.
             </p>
             <div className="hero-actions">
               <Link to="/request-consultation" className="btn btn-mar">
@@ -64,8 +63,9 @@ export default function Home() {
             <div className="hero-pic crest">
               <img
                 src={images.hero}
-                alt="A TruGuardian caregiver visiting with a senior client at home"
+                alt="A TruGuardian nurse checking a client's blood pressure at home"
                 loading="eager"
+                style={{ objectPosition: '80% 50%' }}
                 width="560"
                 height="700"
               />
@@ -106,15 +106,11 @@ export default function Home() {
               <GuardMark color="var(--maroon)" />
             </div>
             <p>
-              Non-medical support tailored to your loved one — from a few watchful hours a week to
-              around-the-clock care.
+              Skilled Home Health and non-skilled Personal Assistance Services, tailored to your loved
+              one — from a few watchful hours a week to around-the-clock care coordination.
             </p>
           </div>
-          <div className="svc-grid">
-            {services.map((s) => (
-              <ServiceCard key={s.slug} service={s} />
-            ))}
-          </div>
+          <ServiceGroups />
         </div>
       </section>
 

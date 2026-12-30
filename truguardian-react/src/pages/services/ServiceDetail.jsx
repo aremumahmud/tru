@@ -26,7 +26,7 @@ export default function ServiceDetail() {
     <div ref={revealRef}>
       <SEO
         title={service.title}
-        description={`${service.summary} Serving ${business.serviceArea}. Non-medical home care from ${business.shortName}.`}
+        description={`${service.summary} Serving ${business.serviceArea}. ${service.category === 'home-health' ? 'Skilled Home Health' : 'Personal Assistance Services'} from ${business.shortName}.`}
         path={`/services/${service.slug}`}
         jsonLd={[breadcrumbSchema(crumbs), serviceSchema(service)]}
       />

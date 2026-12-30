@@ -22,7 +22,7 @@ export default function Footer() {
               </span>
             </span>
             <p className="ft">
-              Compassionate, non-medical in-home care across {business.serviceArea}.
+              Skilled Home Health and Personal Assistance Services across {business.serviceArea}.
             </p>
           </div>
           <div>

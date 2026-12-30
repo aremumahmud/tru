@@ -56,8 +56,8 @@ export default function About() {
             <p>
               {business.name} was founded on a simple idea: families deserve a guardian they can trust with
               the people they love most. We started right here in Pearland, Texas, and built our approach
-              around what families actually need — dependable, attentive, non-medical care delivered with
-              genuine warmth.
+              around what families actually need — skilled Home Health from licensed nurses and therapists, and
+              dependable Personal Assistance Services, all delivered with genuine warmth.
             </p>
             <p>
               Today we serve families across {business.serviceArea}, matching caregivers thoughtfully with
@@ -75,8 +75,8 @@ export default function About() {
             </span>
             <h2>Watching over what matters most</h2>
             <p>
-              Our mission is to give families genuine peace of mind by providing safe, compassionate,
-              non-medical care that lets loved ones stay in the place they know best — their own home.
+              Our mission is to give families genuine peace of mind by providing safe, compassionate
+              skilled and non-skilled care that lets loved ones stay in the place they know best — their own home.
             </p>
           </div>
           <div className="about-text reveal">

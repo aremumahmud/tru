@@ -24,15 +24,17 @@ export default function TermsAndConditions() {
 
       <p>
         These Terms &amp; Conditions ("Terms") govern your use of the {business.name} website and your
-        engagement with our non-medical home care services. By using our website or requesting our
+        engagement with our Home Health and Personal Assistance Services. By using our website or requesting our
         services, you agree to these Terms.
       </p>
 
       <h2>1. Nature of Our Services</h2>
       <p>
-        {business.name} provides non-medical, in-home personal care and companionship services, including
-        but not limited to personal care assistance, companion care, homemaking and meal preparation,
-        respite care, transportation and errands, and dementia-related support. {business.disclaimer}
+        {business.name} provides skilled Home Health services, including but not limited to skilled
+        nursing, wound and post-surgical care, medication management, and physical, occupational and
+        speech therapy, as well as non-skilled Personal Assistance Services (PAS), including personal care
+        assistance, companion care, homemaking and meal preparation, respite care, transportation and
+        errands, and dementia-related support. {business.disclaimer}
       </p>
 
       <h2>2. Use of Our Website</h2>
@@ -49,10 +51,11 @@ export default function TermsAndConditions() {
         documented in a separate service agreement prior to care beginning.
       </p>
 
-      <h2>4. No Medical Advice</h2>
+      <h2>4. Website Information Is Not Medical Advice</h2>
       <p>
-        Nothing on this website or provided by our caregivers constitutes medical advice, diagnosis, or
-        treatment. Always seek the advice of a physician or other qualified health provider with any
+        The information on this website is for general purposes only and does not constitute medical
+        advice, diagnosis, or treatment. Skilled services are provided only under a physician's orders and
+        an individual plan of care. Always seek the advice of a physician or other qualified health provider with any
         questions regarding a medical condition.
       </p>
 

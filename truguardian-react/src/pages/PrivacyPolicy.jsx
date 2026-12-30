@@ -26,7 +26,7 @@ export default function PrivacyPolicy() {
         {business.name} ("TruGuardian," "we," "us," or "our") respects your privacy and is committed to
         protecting the personal information you share with us. This Privacy Policy explains how we collect,
         use, disclose, and safeguard your information when you visit our website, contact us, or use our
-        non-medical home care services.
+        Home Health and Personal Assistance Services.
       </p>
 
       <h2>1. Information We Collect</h2>
@@ -52,7 +52,7 @@ export default function PrivacyPolicy() {
       <h2>2. How We Use Your Information</h2>
       <ul>
         <li>To respond to consultation requests and inquiries.</li>
-        <li>To schedule and coordinate non-medical home care services.</li>
+        <li>To schedule and coordinate Home Health and Personal Assistance Services.</li>
         <li>To communicate updates, appointment reminders, and service information.</li>
         <li>To evaluate employment applications.</li>
         <li>To improve our website and services.</li>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { business } from '../../data/business'
-import { services } from '../../data/services'
+import { serviceGroups, servicesInGroup } from '../../data/services'
 import logo from '../../assets/logo.webp'
 import Icon from '../common/Icon'
 
@@ -70,14 +70,16 @@ export default function Header() {
               </button>
               <div className="mega" role="menu">
                 <div className="mega-cols">
-                  <div className="mega-col">
-                    <span className="mega-title">Our Services</span>
-                    {services.map((s) => (
-                      <Link key={s.slug} to={`/services/${s.slug}`}>
-                        {s.title}
-                      </Link>
-                    ))}
-                  </div>
+                  {serviceGroups.map((g) => (
+                    <div className="mega-col" key={g.id}>
+                      <span className="mega-title">{g.short}</span>
+                      {servicesInGroup(g.id).map((s) => (
+                        <Link key={s.slug} to={`/services/${s.slug}`}>
+                          {s.title}
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
                   <div className="mega-col">
                     <span className="mega-title">Service Areas</span>
                     <Link to="/contact">Pearland, TX</Link>
@@ -91,7 +93,7 @@ export default function Header() {
                   </div>
                 </div>
                 <div className="mega-foot">
-                  Compassionate, non-medical home care across {business.serviceArea}.
+                  Skilled Home Health and Personal Assistance Services across {business.serviceArea}.
                 </div>
               </div>
             </li>
